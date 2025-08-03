@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Menu Quán Nước</title>
+</head>
+<body>
+    <h1>📋 Menu Đồ Uống</h1>
+    <form action="/order" method="post">
+        <table border="1">
+            <tr><th>Tên món</th><th>Giá</th><th>Số lượng</th></tr>
+            {% for drink in drinks %}
+            <tr>
+                <td>{{ drink.name }}</td>
+                <td>{{ drink.price }} VND</td>
+                <td><input type="number" name="quantity_{{ loop.index }}" min="0" max="10" value="0"></td>
+                <input type="hidden" name="item_{{ loop.index }}" value="{{ drink.name }}">
+                <input type="hidden" name="price_{{ loop.index }}" value="{{ drink.price }}">
+            </tr>
+            {% endfor %}
+        </table>
+        <p>Bàn số: <input type="text" name="table" required></p>
+        <p>Ghi chú: <input type="text" name="notes"></p>
+        <button type="submit">Đặt hàng</button>
+    </form>
+</body>
+</html>

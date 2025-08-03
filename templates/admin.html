@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Quản lý đơn hàng</title>
+</head>
+<body>
+    <h1>🧾 Danh sách đơn hàng</h1>
+    <table border="1">
+        <tr><th>Thời gian</th><th>Bàn</th><th>Món</th><th>Giá</th><th>Số lượng</th><th>Ghi chú</th></tr>
+        {% for order in orders %}
+            <tr>
+                <td>{{ order[0] }}</td>
+                <td>{{ order[1] }}</td>
+                <td>{{ order[2] }}</td>
+                <td>{{ order[3] }} VND</td>
+                <td>{{ order[4] }}</td>
+                <td>{{ order[5] }}</td>
+            </tr>
+        {% endfor %}
+    </table>
+</body>
+</html>
